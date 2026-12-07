@@ -1,0 +1,39 @@
+#!/bin/sh
+# Stub yt-dlp. STUB_MODE picks the behaviour so the wrapper can be exercised
+# without sending a single request to Instagram.
+case "$STUB_MODE" in
+  login)
+    echo "ERROR: [Instagram] You have exceeded the rate-limit for accessing posts anonymously" >&2
+    exit 1 ;;
+  gone)
+    echo "ERROR: [Instagram] Video unavailable" >&2
+    exit 1 ;;
+  split)
+    echo "https://cdn.example.com/video.mp4"
+    echo "https://cdn.example.com/audio.m4a"
+    echo "1234"
+    echo "mp4" ;;
+  private)
+    echo "ERROR: [Instagram] Abc: This content is only available for registered users who follow this account" >&2
+    exit 1 ;;
+  restricted)
+    echo "ERROR: [Instagram] Abc: Restricted Video: This video is age-restricted" >&2
+    exit 1 ;;
+  novideo)
+    echo "ERROR: [Instagram] Abc: There is no video in this post" >&2
+    exit 1 ;;
+  empty)
+    echo "ERROR: [Instagram] Abc: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in." >&2
+    exit 1 ;;
+  cookies)
+    echo "WARNING: [Instagram] The provided Instagram account cookies are no longer valid" >&2
+    echo "ERROR: [Instagram] Abc: The webpage request was redirected to the login page. You have exceeded the rate-limit for accessing posts anonymously" >&2
+    exit 1 ;;
+  weird)
+    echo "ERROR: something nobody predicted" >&2
+    exit 1 ;;
+  *)
+    echo "https://cdn.example.com/reel.mp4"
+    echo "2097152"
+    echo "mp4" ;;
+esac

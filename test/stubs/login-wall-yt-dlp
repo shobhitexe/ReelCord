@@ -1,0 +1,4 @@
+#!/bin/sh
+echo "run" >> "$STUB_COUNT_FILE"
+echo "ERROR: [Instagram] You have exceeded the rate-limit for accessing posts anonymously" >&2
+exit 1

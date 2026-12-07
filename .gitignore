@@ -4,3 +4,7 @@ node_modules
 /dist/data/apiKeys.js
 dist
 .DS_Store
+
+# yt-dlp cookies file (never commit this)
+cookies.txt
+*.cookies.txt

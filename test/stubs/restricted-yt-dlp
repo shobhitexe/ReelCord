@@ -1,0 +1,4 @@
+#!/bin/sh
+echo "run" >> "$STUB_COUNT_FILE"
+echo "ERROR: [Instagram] Abc: Restricted Video: This video is age-restricted" >&2
+exit 1

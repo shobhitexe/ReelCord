@@ -1,0 +1,4 @@
+#!/bin/sh
+echo "run" >> "$STUB_COUNT_FILE"
+echo "ERROR: [Instagram] Abc: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in." >&2
+exit 1
